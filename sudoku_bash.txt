@@ -1,0 +1,213 @@
+iasmina012@Iasminas-MacBook-Pro-2 ~ % cd desktop/Sudoku_Simulation
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % make clean
+rm -rf bin results
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % make
+mkdir -p bin
+/opt/homebrew/bin/gcc-15 -O2 -std=c11 src/sudoku_serial.c src/utils.c -o bin/sudoku_serial
+mkdir -p bin
+/opt/homebrew/bin/gcc-15 -O2 -std=c11 -fopenmp src/sudoku_parallel.c src/utils.c -o bin/sudoku_parallel
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % bin/sudoku_serial grids/medium.txt  
+
+Input Puzzle:
+0 0 0 | 2 6 0 | 7 0 1 
+6 8 0 | 0 7 0 | 0 9 0 
+1 9 0 | 0 0 4 | 5 0 0 
+---------------------
+8 2 0 | 1 0 0 | 0 4 0 
+0 0 4 | 6 0 2 | 9 0 0 
+0 5 0 | 0 0 3 | 0 2 8 
+---------------------
+0 0 9 | 3 0 0 | 0 7 4 
+0 4 0 | 0 5 0 | 0 3 6 
+7 0 3 | 0 1 8 | 0 0 0 
+
+Solution Found:
+4 3 5 | 2 6 9 | 7 8 1 
+6 8 2 | 5 7 1 | 4 9 3 
+1 9 7 | 8 3 4 | 5 6 2 
+---------------------
+8 2 6 | 1 9 5 | 3 4 7 
+3 7 4 | 6 8 2 | 9 1 5 
+9 5 1 | 7 4 3 | 6 2 8 
+---------------------
+5 1 9 | 3 2 6 | 8 7 4 
+2 4 8 | 9 5 7 | 1 3 6 
+7 6 3 | 4 1 8 | 2 5 9 
+
+Verification: OK.
+EXECUTION TIME: 0.000014 seconds.
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % bin/sudoku_parallel grids/medium.txt 1 2 
+
+Input Puzzle:
+0 0 0 | 2 6 0 | 7 0 1 
+6 8 0 | 0 7 0 | 0 9 0 
+1 9 0 | 0 0 4 | 5 0 0 
+---------------------
+8 2 0 | 1 0 0 | 0 4 0 
+0 0 4 | 6 0 2 | 9 0 0 
+0 5 0 | 0 0 3 | 0 2 8 
+---------------------
+0 0 9 | 3 0 0 | 0 7 4 
+0 4 0 | 0 5 0 | 0 3 6 
+7 0 3 | 0 1 8 | 0 0 0 
+
+Solution Found (mode=1, threads=2):
+4 3 5 | 2 6 9 | 7 8 1 
+6 8 2 | 5 7 1 | 4 9 3 
+1 9 7 | 8 3 4 | 5 6 2 
+---------------------
+8 2 6 | 1 9 5 | 3 4 7 
+3 7 4 | 6 8 2 | 9 1 5 
+9 5 1 | 7 4 3 | 6 2 8 
+---------------------
+5 1 9 | 3 2 6 | 8 7 4 
+2 4 8 | 9 5 7 | 1 3 6 
+7 6 3 | 4 1 8 | 2 5 9 
+
+Verification: OK.
+EXECUTION TIME: 0.000127 seconds.
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % bin/sudoku_parallel grids/medium.txt 2 2
+
+Input Puzzle:
+0 0 0 | 2 6 0 | 7 0 1 
+6 8 0 | 0 7 0 | 0 9 0 
+1 9 0 | 0 0 4 | 5 0 0 
+---------------------
+8 2 0 | 1 0 0 | 0 4 0 
+0 0 4 | 6 0 2 | 9 0 0 
+0 5 0 | 0 0 3 | 0 2 8 
+---------------------
+0 0 9 | 3 0 0 | 0 7 4 
+0 4 0 | 0 5 0 | 0 3 6 
+7 0 3 | 0 1 8 | 0 0 0 
+
+Solution Found (mode=2, threads=2):
+4 3 5 | 2 6 9 | 7 8 1 
+6 8 2 | 5 7 1 | 4 9 3 
+1 9 7 | 8 3 4 | 5 6 2 
+---------------------
+8 2 6 | 1 9 5 | 3 4 7 
+3 7 4 | 6 8 2 | 9 1 5 
+9 5 1 | 7 4 3 | 6 2 8 
+---------------------
+5 1 9 | 3 2 6 | 8 7 4 
+2 4 8 | 9 5 7 | 1 3 6 
+7 6 3 | 4 1 8 | 2 5 9 
+
+Verification: OK.
+EXECUTION TIME: 0.000347 seconds.
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % chmod +x run_measurements.sh
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % ./run_measurements.sh
+
+Puzzle     | Mode         | Threads | Time      
+-----------------------------------------------
+Easy       | Serial       | 1       | 0.000688  
+Easy       | Tasks        | 1       | 0.000765  
+Easy       | Parallel-For | 1       | 0.000610  
+Easy       | Tasks        | 2       | 0.000336  
+Easy       | Parallel-For | 2       | 0.000317  
+Easy       | Tasks        | 4       | 0.000285  
+Easy       | Parallel-For | 4       | 0.000310  
+Easy       | Tasks        | 8       | 0.000312  
+Easy       | Parallel-For | 8       | 0.000358  
+Medium     | Serial       | 1       | 0.000009  
+Medium     | Tasks        | 1       | 0.000018  
+Medium     | Parallel-For | 1       | 0.000018  
+Medium     | Tasks        | 2       | 0.000043  
+Medium     | Parallel-For | 2       | 0.000059  
+Medium     | Tasks        | 4       | 0.000075  
+Medium     | Parallel-For | 4       | 0.000093  
+Medium     | Tasks        | 8       | 0.000131  
+Medium     | Parallel-For | 8       | 0.000154  
+Hard       | Serial       | 1       | 0.000041  
+Hard       | Tasks        | 1       | 0.000051  
+Hard       | Parallel-For | 1       | 0.000050  
+Hard       | Tasks        | 2       | 0.000104  
+Hard       | Parallel-For | 2       | 0.000099  
+Hard       | Tasks        | 4       | 0.000100  
+Hard       | Parallel-For | 4       | 0.000133  
+Hard       | Tasks        | 8       | 0.000160  
+Hard       | Parallel-For | 8       | 0.000209  
+Extreme    | Serial       | 1       | 0.001114  
+Extreme    | Tasks        | 1       | 0.001134  
+Extreme    | Parallel-For | 1       | 0.001133  
+Extreme    | Tasks        | 2       | 0.001179  
+Extreme    | Parallel-For | 2       | 0.001184  
+Extreme    | Tasks        | 4       | 0.001200  
+Extreme    | Parallel-For | 4       | 0.001226  
+Extreme    | Tasks        | 8       | 0.001242  
+Extreme    | Parallel-For | 8       | 0.001277  
+Nightmare  | Serial       | 1       | 7.291339  
+Nightmare  | Tasks        | 1       | 7.448301  
+Nightmare  | Parallel-For | 1       | 7.356854  
+Nightmare  | Tasks        | 2       | 3.603896  
+Nightmare  | Parallel-For | 2       | 3.602815  
+Nightmare  | Tasks        | 4       | 2.362533  
+Nightmare  | Parallel-For | 4       | 2.242005  
+Nightmare  | Tasks        | 8       | 1.272107  
+Nightmare  | Parallel-For | 8       | 1.359658  
+
+Done! Results saved in results/measurements.csv
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % cat results/measurements.csv
+
+Puzzle,Mode,Threads,Time
+Easy,Serial,1,0.000688
+Easy,Tasks,1,0.000765
+Easy,Parallel-For,1,0.000610
+Easy,Tasks,2,0.000336
+Easy,Parallel-For,2,0.000317
+Easy,Tasks,4,0.000285
+Easy,Parallel-For,4,0.000310
+Easy,Tasks,8,0.000312
+Easy,Parallel-For,8,0.000358
+Medium,Serial,1,0.000009
+Medium,Tasks,1,0.000018
+Medium,Parallel-For,1,0.000018
+Medium,Tasks,2,0.000043
+Medium,Parallel-For,2,0.000059
+Medium,Tasks,4,0.000075
+Medium,Parallel-For,4,0.000093
+Medium,Tasks,8,0.000131
+Medium,Parallel-For,8,0.000154
+Hard,Serial,1,0.000041
+Hard,Tasks,1,0.000051
+Hard,Parallel-For,1,0.000050
+Hard,Tasks,2,0.000104
+Hard,Parallel-For,2,0.000099
+Hard,Tasks,4,0.000100
+Hard,Parallel-For,4,0.000133
+Hard,Tasks,8,0.000160
+Hard,Parallel-For,8,0.000209
+Extreme,Serial,1,0.001114
+Extreme,Tasks,1,0.001134
+Extreme,Parallel-For,1,0.001133
+Extreme,Tasks,2,0.001179
+Extreme,Parallel-For,2,0.001184
+Extreme,Tasks,4,0.001200
+Extreme,Parallel-For,4,0.001226
+Extreme,Tasks,8,0.001242
+Extreme,Parallel-For,8,0.001277
+Nightmare,Serial,1,7.291339
+Nightmare,Tasks,1,7.448301
+Nightmare,Parallel-For,1,7.356854
+Nightmare,Tasks,2,3.603896
+Nightmare,Parallel-For,2,3.602815
+Nightmare,Tasks,4,2.362533
+Nightmare,Parallel-For,4,2.242005
+Nightmare,Tasks,8,1.272107
+Nightmare,Parallel-For,8,1.359658
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % python3 -m venv venv
+
+iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % source venv/bin/activate
+
+(venv) iasmina012@Iasminas-MacBook-Pro-2 Sudoku_Simulation % python plot_results.py  
+Figure saved as: results/big_plot.png
