@@ -13,7 +13,7 @@ df['Time'] = pd.to_numeric(df['Time'], errors='coerce')
 
 #plot lists
 versions = ['Tasks', 'Parallel-For']
-puzzles = df['Puzzle'].unique()
+puzzles = df['Puzzle'].unique() #difficulty
 threads = [1, 2, 4, 8]
 
 #creates one image with 2 subplots (execution + speedup) per puzzle difficulty
@@ -22,16 +22,19 @@ fig, axes = plt.subplots(len(puzzles), 2, figsize=(12, 4 * len(puzzles)))
 for i, puzzle in enumerate(puzzles):
     data = df[df['Puzzle'] == puzzle]
 
-    #Serial Execution Time
+    #extracts Serial Execution Time
     serial_row = data[data['Mode'] == 'Serial']
     if serial_row.empty:
         continue
     t_serial = serial_row['Time'].iloc[0]
 
+    #subplots
     ax_time = axes[i, 0] if len(puzzles) > 1 else axes[0]
     ax_speed = axes[i, 1] if len(puzzles) > 1 else axes[1]
 
     #Execution Time Plot
+    
+    #serial comes first (only 1 thread)
     ax_time.plot(1, t_serial, marker='o', color='red', linestyle='dashed', label='Serial')
     all_times = [t_serial]
 

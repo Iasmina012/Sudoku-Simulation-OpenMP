@@ -10,22 +10,23 @@ bool solve_serial(board_t board) {
     int row,col;
 
     if (!find_empty(board, &row, &col))
-        return true; //solved
+        return true; //solved (cell wasn't empty)
 
     for (int val=1;val<=9;val++) {
 
         if (is_valid(board, row, col, val)) {
             
-            board[row][col]=val;
-            if (solve_serial(board)) 
-                return true;
-            board[row][col]=0;
+            //try to put the val inside the empty cell
+            board[row][col]=val; //temp=val
+            if (solve_serial(board)) //try the next empty cell 
+                return true; //solved (we can put the value)
+            board[row][col]=0; //resets cell to 0 => next val
 
         }
 
     }
 
-    return false;
+    return false;  //we can't put the value, move onto the next val
 
 }
 
