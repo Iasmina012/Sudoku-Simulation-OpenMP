@@ -1,0 +1,23 @@
+cd desktop/Sudoku_Simulation
+
+make clean
+
+make
+
+bin/sudoku_serial grids/medium.txt  
+
+bin/sudoku_parallel grids/medium.txt 1 2 
+
+bin/sudoku_parallel grids/medium.txt 2 2
+
+chmod +x run_measurements.sh
+
+./run_measurements.sh
+
+cat results/measurements.csv
+
+python3 -m venv venv
+
+source venv/bin/activate
+
+python plot_results.py  
