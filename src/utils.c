@@ -28,7 +28,7 @@ bool is_valid(board_t board, int row, int col, int val) {
 
 }
 
-//finds first empy cell
+//finds first empty cell
 bool find_empty(board_t board, int *row, int *col) {
 
     for (int i=0;i<N;i++)
